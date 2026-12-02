@@ -12,6 +12,10 @@ Meltdown is a roguelike flight game built around one dangerous decision: how muc
 4. **Escape.** Find your way back to the level entrance before time runs out. The design requires a viable route to remain. Escaping banks that level's components; salvage not banked before losing the ship is lost.
 5. **Go deeper.** A full run is planned as a chain of three to five levels. Salvage, rescued crew, and crafted upgrades feed into longer-term progression.
 
+![The cockpit facing a passage inside a generated mine](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/mine-desktop.png)
+
+*A generated mine viewed from the cockpit in the development desktop build.*
+
 ## Flight and combat
 
 The ship moves freely in six degrees of freedom: forward/back, strafe, lift, pitch, yaw, and roll. Flight is intended to have light inertia and no gravity. An afterburner uses a recharging energy pool. Shields recharge from energy, while hull damage persists for the run unless repaired.
@@ -21,6 +25,10 @@ Ships have two primary and two secondary weapon slots, plus separate utility slo
 ## Progression
 
 Components bank when a level is escaped. At the hub, players can craft permanent upgrades for weapons, shields, hull, engines, and utility slots, then fit them before the next run. Rescued miners can join the crew and provide lasting benefits. Progression should broaden choices without making the early game trivial.
+
+![Workbench upgrade tree and component requirements in the home base](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/workbench-desktop.png)
+
+*The Workbench shows upgrade choices and their component requirements.*
 
 ## Comfort and accessibility
 

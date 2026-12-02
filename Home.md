@@ -4,6 +4,10 @@
 
 The project is currently in development, not a finished consumer release. Its public `main-latest` build is a debug/pre-release snapshot; features may be incomplete or change without notice. There is no public launch date.
 
+![The ship and stations in the home base](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/home-base-desktop.png)
+
+*The home base in an in-development desktop build; headset appearance can differ.*
+
 ## Explore
 
 - [[Game Overview]] — the game concept, design, and technical approach

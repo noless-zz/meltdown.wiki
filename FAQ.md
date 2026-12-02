@@ -20,6 +20,10 @@ Co-op for one to four players is part of the first-release design. The roadmap p
 
 Follow the [GitHub issue tracker](https://github.com/noless-zz/meltdown/issues). Use a new issue for a clear, reproducible bug report; headset playtest feedback is especially useful when it includes the device, build, comfort preset, and steps to reproduce.
 
+## The Quest install or update failed. What should I check?
+
+Confirm that the headset is in developer mode, USB debugging is enabled and approved, and `adb devices` lists it as `device`. Try the installation steps in the [[Player Guide]]. An app signed with a different key cannot be updated in place; uninstalling it removes its saved data. Development builds are not store releases and may contain bugs.
+
 ## Can I redistribute or reuse the code and assets?
 
 No open-source licence has been chosen. All rights are reserved by the author unless a file or release says otherwise. Do not assume that code, assets, builds, or designs may be redistributed or reused.

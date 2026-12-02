@@ -21,6 +21,22 @@ An existing app signed with a different key may prevent an update. Uninstalling 
 
 The same release contains a Linux desktop executable. On Linux, download it, make it executable with `chmod +x meltdown-desktop.x86_64`, and run `./meltdown-desktop.x86_64`.
 
+## Home base
+
+![Home base with the ship and the crew, logbook, workbench, fitting, resume, and launch stations](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/home-base-desktop.png)
+
+*Development desktop capture: the six home-base stations surround the ship.*
+
+Choose a station with the right stick or point at it, then confirm. The **Workbench** is for crafting upgrades with banked components; **Fitting** is where you equip available items. **Crew** shows rescued crew, **Logbook** shows run statistics, **Resume** continues a suspended run when available, and **Launch** starts a run.
+
+![The workbench showing an upgrade and its component costs](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/workbench-desktop.png)
+
+*Workbench: select an upgrade to see what it requires. A new profile may not yet have the components needed.*
+
+![The fitting station showing ship slots and a selected primary weapon](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/fitting-desktop.png)
+
+*Fitting: select a ship slot, then choose an available item for it.*
+
 ## Default thumbstick controls
 
 | Control | Action |
@@ -41,7 +57,15 @@ The same release contains a Linux desktop executable. On Linux, download it, mak
 
 The default layout can differ if a development build has changed its bindings. The in-game labels are the reliable reference.
 
+## Desktop development controls
+
+In the flat build, use **W/S** to move forward/back, **A/D** to strafe, **R/F** to lift, arrow keys to turn, **Q/E** to roll, and **Shift** to boost. **Space** fires primaries, **C** fires secondaries, **G** slots a held part, and **Enter** confirms menu choices. Hold **Backspace** to reset to the level start when reset is allowed.
+
 ## Flight basics
+
+![Cockpit view inside a generated mine with weapon slots and the hull, shield, and energy displays](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/mine-desktop.png)
+
+*The cockpit display shows primary/secondary slots and hull, shield, and energy indicators. This is a desktop capture, not a headset view.*
 
 The ship can move in six directions of rotation/translation. Push the left stick for forward or sideways thrust; use the right stick to point the nose. Grips control roll, and the lift buttons move the ship vertically. There is no gravity in the design, but the ship has light inertia, so ease off the controls when you want to settle.
 
@@ -58,3 +82,7 @@ Afterburner gives a burst of forward thrust while held and draws from a rechargi
 ## Comfort
 
 The design provides four comfort presets, from snap/anchored movement with a strong vignette to fully unrestricted movement. The two middle presets progressively allow smoother, faster movement. Every setting is intended to be individually adjustable, and comfort settings should affect presentation rather than combat balance. Availability of individual settings may vary in a development build.
+
+## About these screenshots
+
+These are real captures from the Linux desktop build at commit `dbc5033a` (2 December 2026), using a software OpenGL renderer. Mine image: generated seed `12345`; station images: a new profile. They illustrate a work in progress, not the final Quest headset appearance, and interfaces may have changed since capture.
