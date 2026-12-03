@@ -2,7 +2,7 @@
 
 A skin pack changes how surfaces in Meltdown look: the mine walls, the cockpit, the ship's hull, and the home base walls and floor. Skins are a **developer feature** for now (decision record [0014](https://github.com/noless-zz/meltdown/blob/main/docs/decisions/0014-skins-as-a-dev-feature.md)); pilots get access later.
 
-This page says what exists today, how a pack is laid out, and how to prepare images with a local image model so they are ready when the loading tools land.
+Use this guide to prepare a texture pack by hand now, then use the planned developer tools to preview and load it when they are available. Skins change presentation only, not simulation or balance.
 
 *Last checked against `main` on 3 December 2026.*
 
@@ -18,7 +18,23 @@ This page says what exists today, how a pack is laid out, and how to prepare ima
 | 5. Skin preview scene in the desktop build | See a pack on the real assets before sending it to the headset | Not filed yet |
 | 6. Skin workbench (runs a local image model) | Generate, preview, pack and send from one Windows tool | Not filed yet |
 
-**So today a custom pack cannot be loaded on the headset or switched in the game.** What can be done now is to make the images and lay out the folder, following the rules below, which come from the loader that is already in the build.
+**Today there is no user-facing way to load a custom pack onto the headset or switch it in the game.** The loader and its tests exist in the code; generating images and preparing a folder does not make the game load it automatically. Robots, icons, pickups and hazards are not current skin targets. More mine themes, robots and icons are longer-term ideas, not slots you can fill today.
+
+## Prepare a pack: the short version
+
+1. Pick a coherent visual theme and use the prompts below to generate one seamless albedo image for each of the five supported surfaces. A partial pack is fine; start with `mine_wall_rock.albedo` if you prefer.
+2. Inspect each image as a 2 x 2 repeat. Regenerate or repair seams, remove baked lighting, and choose calm, readable textures. Save square, power-of-two PNGs; record the prompt, seed, model, source and licence.
+3. Optionally derive matching normal and roughness maps from each albedo and create sparse emission maps. Leave any unwanted texture slot empty; you do not need to generate all 20 maps.
+4. Put the PNGs and a `skin.json` manifest directly in one folder, set the folder name as the manifest `id`, and map each image to its surface and texture slot. Check the texture memory budget below.
+5. Keep the pack for later. The future workflow is to validate and pack the images, preview them on actual game assets, send the pack to the headset, and select it in the developer menu. None of those user-facing tools is ready yet.
+
+![Desktop development build showing the mine](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/mine-desktop.png)
+
+*Existing desktop build: the mine is a reference for the wall surface and readability, not a preview of a custom pack.*
+
+![Desktop development build showing the home base](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/home-base-desktop.png)
+
+*Existing desktop build: the home base provides references for walls, floor and the ship. These screenshots do not demonstrate skin switching.*
 
 ## What a pack is
 
@@ -32,6 +48,10 @@ my-first-skin/
   cockpit_albedo.png
   ...
 ```
+
+![The existing test pack folder on GitHub, showing the manifest and texture files](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/skins-fixture-folder.png)
+
+*Screenshot of the real [test fixture](https://github.com/noless-zz/meltdown/tree/main/game/tests/fixtures/skins/swap): the manifest and PNGs sit in the same folder. Its 4 x 4 flat-colour images are test data, not finished textures.*
 
 ### The slots
 
@@ -54,6 +74,8 @@ Five surfaces, each with four textures. A slot is named `<surface>.<texture>`.
 
 A slot left as `""` keeps the default look for that texture. **A pack can fill only some slots**, so a first pack can be one albedo image for the mine wall and nothing else.
 
+For a complete pack covering all currently supported assets, repeat the four suffixes (`albedo`, `normal`, `roughness`, `emission`) for each of the five surface names. For example, `cockpit.albedo` and `base_floor.roughness` are two distinct slots. This is coverage of the available surfaces, not every object in the game.
+
 ### Rules the loader enforces
 
 A pack that breaks any of these is refused with the reason, and the default look stays.
@@ -62,7 +84,7 @@ A pack that breaks any of these is refused with the reason, and the default look
 - Every image is **square**, with a **power-of-two** side from **4 to 2048** pixels (256, 512, 1024, 2048 are the useful ones).
 - The pack's `id` in `skin.json` is the folder's name; `name` is a non-empty display name.
 - Every filled slot names its `file`, `source`, `generator` and `licence`.
-- No unknown keys in `skin.json`.
+- No unknown top-level keys in `skin.json`; the accepted keys are `id`, `name`, `slots` and optional `values`.
 - All textures together stay within **64 MiB of texture memory**, counted as below.
 
 ### The memory budget
@@ -87,9 +109,9 @@ A sensible first split: **1024 for the five albedo images, 512 for everything el
 	"slots": {
 		"mine_wall_rock.albedo": {
 			"file": "wall_albedo.png",
-			"source": "made on my PC, prompt in the notes below",
-			"generator": "local SDXL, ComfyUI",
-			"licence": "CC0-1.0"
+			"source": "replace with the actual image source",
+			"generator": "replace with the actual tool and model",
+			"licence": "replace with the actual applicable licence"
 		},
 		"mine_wall_rock.normal": "",
 		"mine_wall_rock.roughness": "",
@@ -98,11 +120,25 @@ A sensible first split: **1024 for the five albedo images, 512 for everything el
 }
 ```
 
-The complete example the tests use is [`game/tests/fixtures/skins/swap`](https://github.com/noless-zz/meltdown/tree/main/game/tests/fixtures/skins/swap), and the shipped pack is [`game/data/skins/default`](https://github.com/noless-zz/meltdown/tree/main/game/data/skins/default). A pack may also carry a `values` block that tunes the wall shader's numbers; see the default pack for the names.
+Replace the example metadata with truthful details for your image; don't assume a model or its output is CC0. Omitted slots work like `""`. The complete example the tests use is [`game/tests/fixtures/skins/swap`](https://github.com/noless-zz/meltdown/tree/main/game/tests/fixtures/skins/swap), and the shipped pack is [`game/data/skins/default`](https://github.com/noless-zz/meltdown/tree/main/game/data/skins/default). A pack may also carry a `values` block for material settings; see the default pack and the loader for the accepted values.
+
+![The actual test pack manifest on GitHub](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/skins-fixture-manifest.png)
+
+*Screenshot of the [test manifest](https://github.com/noless-zz/meltdown/blob/main/game/tests/fixtures/skins/swap/skin.json). Each filled slot names a file and its provenance; this fixture reuses the same test images across surfaces.*
 
 ## Making the images with a local image model
 
 Images are made on your own PC, or made elsewhere and brought in as files. The game and the build never call an image service, and no key goes in the repository.
+
+### A practical local workflow
+
+1. Choose a locally installed image tool and a model whose licence permits your intended use. The project has not chosen a runner; ComfyUI is an example, not a required or bundled tool. Check the model, tool and any workflow or node licences.
+2. Set a square 1024 x 1024 output and enable seamless tiling on both axes using the option or workflow supported by your tool. If it has no tiling option, use a seamless-texture workflow and inspect the result manually. Enter a surface prompt and, if supported, the shared negative prompt below.
+3. Generate several seeds, compare them, and save the best candidate as a PNG. Repeat for the other supported surfaces. Keep the prompt, model/version, tool, seed, source and applicable licence with your working notes.
+4. Use a texture tool to derive optional normal and roughness maps from each chosen albedo; export emission separately only where wanted. Check every map repeats cleanly, then downscale maps as needed for the budget. Do not rely on an image model to produce technically correct normal maps.
+5. Fill the manifest as shown above and check names, dimensions, provenance and total budget before keeping the folder for the planned loader. Manual checks do not replace the future packer's validation or the loader's final acceptance.
+
+The screenshots on this page show the existing fixture and game surfaces. There is no screenshot of a Meltdown generation, preview or headset transfer tool yet because those tools have not been built.
 
 ### What makes a texture work in the headset
 
@@ -180,8 +216,15 @@ Image models are good at albedo and poor at correct normal maps. The usual route
 
 ## Trying a pack
 
-Not possible on the headset yet. When parts 3, 3b and 4 are merged the steps will be: run the pack script on a folder of images, push the pack to the headset with `tools/push_skin.ps1`, and pick it from the dev menu's pack list. This page will be updated with the exact commands then; until that happens, do not rely on command names given here.
+Not possible from the headset UI yet. The intended flow, subject to the linked issues, is:
+
+1. The planned pack script ([#1727](https://github.com/noless-zz/meltdown/issues/1727)) prepares and validates images and writes the manifest.
+2. The planned storage loader and push script ([#1725](https://github.com/noless-zz/meltdown/issues/1725)) send the pack to the headset without a new build.
+3. The planned developer-menu list ([#1726](https://github.com/noless-zz/meltdown/issues/1726)) shows available and refused packs and switches between valid ones.
+4. A later preview scene and Windows workbench are intended to show assets in normal and emergency lighting, compare against `default`, and check readability and budget before transfer. They are not filed or available yet.
+
+The order of using the finished tools may change. This page will add verified commands and screenshots when they exist.
 
 ## Where Git LFS comes in
 
-Git LFS is the repository's rule for **any** large media file that is committed (images, sound, models, fonts): files over 1 MB go through LFS ([#1621](https://github.com/noless-zz/meltdown/issues/1621)). It is not specific to skins. A pack you make and push to your own headset is never committed, so LFS does not touch it. LFS only matters for a pack that is added to the repository to ship inside the build.
+Git LFS is the main repository's rule for media files ([#1621](https://github.com/noless-zz/meltdown/issues/1621)). Its `.gitattributes` tracks the listed media types, including PNGs, through LFS regardless of size; CI also enforces LFS for files over 1 MB. This is not specific to skins. A private pack that is never committed is not subject to the repository's LFS rules. For a pack contributed to the main repository, also record the source, generator and licence in [`docs/licences.md`](https://github.com/noless-zz/meltdown/blob/main/docs/licences.md).
