@@ -14,6 +14,7 @@ The project is currently in development, not a finished consumer release. Its pu
 - [[Development Roadmap]] — milestone status and future scope
 - [[Player Guide]] — development-build controls and the intended run loop
 - [[Developer Guide]] — architecture, builds, tests, and contribution workflow
+- [[Skins]] — the skin pack format, what works today, and example prompts for a local image model
 - [[FAQ]] — availability, platforms, and project questions
 
 ## Try the current development build
