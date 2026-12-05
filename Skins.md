@@ -254,6 +254,10 @@ godot --path game res://view/skin_preview.tscn -- --skin=rust --skin-root=C:\pat
 
 The preview covers a mine tunnel and room, seated cockpit, ship on its cradle, and home base walls/floor. Mine and cockpit views can show emergency lighting; the base has no emergency lighting in the game. The `skin_preview` acceptance step saves screenshots for each applicable view and lighting, plus the toggle and panel. On a headless runner that cannot draw, the step reports skipped rather than passed.
 
+### Preview screenshot availability
+
+The preview acceptance step writes screenshots during its run, but the CI artifacts checked for the merged preview work ([#1835](https://github.com/noless-zz/meltdown/pull/1835), [#1840](https://github.com/noless-zz/meltdown/pull/1840)) do not publish those image files. The screenshots currently embedded on this page show the real test-pack folder and manifest, plus existing mine and base scenes; none is a screenshot of a custom pack in the preview. Add preview captures here when the generated screenshot files are available to publish.
+
 ## Send to the developer build
 
 With a debuggable build that includes the skin features installed and a Quest connected over adb:
