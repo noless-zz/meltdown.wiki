@@ -12,6 +12,7 @@ The project is currently in development, not a finished consumer release. Its pu
 
 - [[Game Overview]] — the game concept, design, and technical approach
 - [[Development Roadmap]] — milestone status and future scope
+- [[Planned Changes]] — planned changes to the world, the shape of a run, and loot, with what is decided and what is open
 - [[Player Guide]] — development-build controls and the intended run loop
 - [[Developer Guide]] — architecture, builds, tests, and contribution workflow
 - [[Skins]] — the skin pack format, what works today, and example prompts for a local image model
