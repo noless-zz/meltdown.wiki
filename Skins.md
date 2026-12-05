@@ -231,14 +231,14 @@ Image models are good at albedo and poor at correct normal maps. The usual route
 On Windows, from the main repository folder, place named source PNGs in an images folder and run the pack script. This example writes a pack with id `rust` and display name `Rust`:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\make_skin.ps1 my_images\rust rust `
+powershell -ExecutionPolicy Bypass -File tools\make_skin.ps1 my_images\rust_source rust `
   -Name "Rust" `
   -Source "made on my PC from game\data\skin_prompts" `
   -Generator "model name in local runner" `
   -Licence "the model's applicable output licence"
 ```
 
-The script requires Python 3 and uses only its standard library. It resizes images to the slot sizes, checks tiling and memory, rejects unrecognized filenames or non-PNGs, and writes `skin.json` only if all checks pass. The pack is written as `my_images\rust` by default. Use real model, source and licence details; PowerShell 5.1 can mishandle double-quote characters inside the metadata text.
+The script requires Python 3 and uses only its standard library. It resizes images to the slot sizes, checks tiling and memory, rejects unrecognized PNG filenames and non-PNG files named as slots, and writes `skin.json` only if all checks pass. The pack is written as `my_images\rust` by default, separate from the `my_images\rust_source` input folder. The script refuses to overwrite the input folder, but replaces an existing output pack with the same id when its checks pass. Use real model, source and licence details; PowerShell 5.1 can mishandle double-quote characters inside the metadata text.
 
 The test-fixture screenshot above shows the expected folder layout and manifest. Its tiny flat-colour images are test data, not a finished skin.
 
@@ -251,6 +251,8 @@ godot --path game res://view/skin_preview.tscn -- --skin=rust --skin-root=C:\pat
 ```
 
 `--skin` is the pack id; without it, the preview uses `default`. `--skin-root` is the parent folder containing the pack folder; without it, packs are looked up in the build and game storage. Use Left/Right to change views, E to switch normal/emergency mine lighting, T to toggle between the candidate and `default`, and P to show/hide the pass/fail panel. The panel reports loader status, memory against budget, and whether the manifest targets only supported surfaces. The tunnel view includes a fire, pickup and robot so you can check readability. A refused pack shows the reason and the preview falls back to `default`; start with a valid pack for a meaningful before/after comparison.
+
+For a refused candidate, the toggle caption can still say it is showing the candidate even though `default` is active. Check the refusal and the active skin shown in the caption instead of relying on the toggle label.
 
 The preview covers a mine tunnel and room, seated cockpit, ship on its cradle, and home base walls/floor. Mine and cockpit views can show emergency lighting; the base has no emergency lighting in the game. The `skin_preview` acceptance step saves screenshots for each applicable view and lighting, plus the toggle and panel. On a headless runner that cannot draw, the step reports skipped rather than passed.
 
@@ -266,11 +268,11 @@ With a debuggable build that includes the skin features installed and a Quest co
 powershell -ExecutionPolicy Bypass -File tools\push_skin.ps1 my_images\rust
 ```
 
-The script copies the pack to `user://meltdown_skins/rust` in the app's storage. It needs adb on `PATH`; the build must be debuggable so Android `run-as` can access app storage. If multiple devices are connected, pass `-Serial <adb-serial>`. The script rejects a pack whose id conflicts with a pack shipped in the build.
+The script copies the pack to `user://meltdown_skins/rust` in the app's storage. It needs adb on `PATH`; the build must be debuggable so Android `run-as` can access app storage. If multiple devices are connected, pass `-Serial <adb-serial>`. The script rejects a pack whose id conflicts with a pack shipped in the build. Pushing replaces the existing headset copy of the same id before copying the new files.
 
 Open the developer menu and choose the **Skin** entry. The list includes packs from the build and storage; choose a valid pack to apply it immediately. Invalid packs show their refusal reason and cannot be selected. The selected pack is saved on that developer device; it is not simulation or profile data.
 
-**Build availability:** these features are merged in `main`, but the public `main-latest` release is dated 14 November 2026, before the skin tools landed. Use a debuggable build made from a current `main` commit to try this workflow; do not expect the older release APK to contain it.
+**Build availability:** as checked on 5 December 2026, the `main-latest` tag points to `8541495`, which includes the merged skin preview and pack tools; its release assets were updated on 5 December. The release's original publication date alone does not identify the build version. Use a debuggable build containing these features for headset transfer, and check the tag and assets if the release has since changed.
 
 ## Still planned
 
