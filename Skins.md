@@ -24,6 +24,10 @@ The skin loader, local-model workbench, pack generator, PC preview, headset tran
 
 ## Prepare a pack: the short version
 
+![Illustrated deployment workflow from an image through packing, preview, headset transfer and developer-menu selection](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/skin-deployment-workflow.svg)
+
+*Deployment overview: this is an illustration of the steps, not a screenshot of the tools. The full commands and prerequisites are below.*
+
 1. Use the Windows workbench below to generate albedo images from the five project prompts and build a pack, or make images separately and use the manual pack script.
 2. For manually supplied maps, save each as a square PNG named `<target>.<texture>.png` at least as large as the size listed below. Keep the prompt, model, seed, source and licence details.
 3. If making a pack manually, run `tools\make_skin.ps1` to resize and check the images and write `skin.json`. Inspect its output and fix any reported seams or invalid files.
@@ -82,6 +86,24 @@ For a complete pack covering all currently supported assets, repeat the four suf
 The ship hull now uses ship-space UVs ([#1905](https://github.com/noless-zz/meltdown/issues/1905)): left to right in the image runs from nose to tail; top to bottom goes from the spine down the right side, under the belly and up the left side. On the wings, top to bottom runs from left wingtip to right. Draw lengthwise panel seams as horizontal lines. A repeat is 1 m in each direction, so the roughly 1.9 m long ship repeats the image about twice along its length. Lines converge near the nose and tail.
 
 The home-base wall and floor mapping fix ([#1954](https://github.com/noless-zz/meltdown/issues/1954)) and mine-wall mapping fix ([#1955](https://github.com/noless-zz/meltdown/issues/1955)) are still open: directional images may be upside down or mirrored on some faces.
+
+### Example: default and a test texture
+
+The following images are real desktop preview captures from the hull-mapping work in [PR #1926](https://github.com/noless-zz/meltdown/pull/1926). They use a diagnostic texture, not an AI-generated skin or a headset screenshot.
+
+![Diagnostic hull texture: dark horizontal lines, a red vertical line and a blue arrow](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/skin-hull-test-texture.png)
+
+*Input: a 512 x 512 test image for `ship_hull.albedo`. The lines and arrow make the direction of the mapping visible.*
+
+![Default ship in the preview before and after the hull mapping change](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/skin-hull-default-reference.png)
+
+*Default appearance without the test texture. These two captures compare the default pack before and after the mapping change; the original report found only a tiny rendering difference.*
+
+![The diagnostic texture on the ship before and after the hull mapping change](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/skin-hull-mapping-before-after.png)
+
+*With the test texture applied: the **top row** shows the old mapping; the **bottom row** shows the corrected mapping. The bottom-left capture is the after example to compare with the default ship above. The bottom-right close-up shows the dark lines running nose to tail. The panel reports the candidate pack's checks; still inspect readability by eye.*
+
+The diagnostic image and captures illustrate how a texture maps onto the hull; they are not a ready-to-install pack. To try your own image, use the naming and packing steps below, then preview and push your pack. The headset appearance of this hull change still needs the owner's check.
 
 ### Rules the loader enforces
 
@@ -180,7 +202,7 @@ Use those files as the source of truth for current generation instructions. The 
 4. Use a texture tool to derive optional normal and roughness maps from each chosen albedo; export emission separately only where wanted. Check every map repeats cleanly. Do not rely on an image model to produce technically correct normal maps.
 5. Name the files `<target>.<texture>.png`, then use the pack script below. It resizes images to the slot sizes, checks seams and total memory, and writes the manifest. Correct any reported problem and run it again.
 
-The screenshots on this page show the existing fixture and game surfaces; they are not screenshots of a generated pack. The preview runs on PC as described below, and its automated acceptance step also saves screenshots.
+The screenshots on this page show the existing fixture, game surfaces and the diagnostic hull test above; they are not screenshots of an AI-generated pack. The preview runs on PC as described below, and its automated acceptance step also saves screenshots.
 
 ### What makes a texture work in the headset
 
@@ -288,7 +310,7 @@ The preview covers a mine tunnel and room, seated cockpit, ship on its cradle, a
 
 ### Preview screenshot availability
 
-The preview acceptance step writes screenshots during its run, but the CI artifacts checked for the merged preview work ([#1835](https://github.com/noless-zz/meltdown/pull/1835), [#1840](https://github.com/noless-zz/meltdown/pull/1840)) do not publish those image files. The screenshots currently embedded on this page show the real test-pack folder and manifest, plus existing mine and base scenes; none is a screenshot of a custom pack in the preview. Add preview captures here when the generated screenshot files are available to publish.
+The preview acceptance step writes screenshots during its run, but the CI artifacts checked for the merged preview work ([#1835](https://github.com/noless-zz/meltdown/pull/1835), [#1840](https://github.com/noless-zz/meltdown/pull/1840)) do not publish those image files. The hull comparison above instead comes from the desktop captures attached to [PR #1926](https://github.com/noless-zz/meltdown/pull/1926); it shows a diagnostic test texture, not a headset run or an AI-generated pack.
 
 ## Send to the developer build
 

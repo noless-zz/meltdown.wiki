@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1390" viewBox="0 0 1100 1390">
+  <rect width="1100" height="1390" fill="#0d1117"/>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #e6edf3; }
+    .title { font-size: 40px; font-weight: 700; }
+    .subtitle { font-size: 23px; fill: #a8b7c8; }
+    .heading { font-size: 28px; font-weight: 700; }
+    .body { font-size: 23px; }
+    .code { font-family: monospace; font-size: 21px; fill: #b8e3ff; }
+    .note { font-size: 20px; fill: #a8b7c8; }
+    .number { font-size: 27px; font-weight: 700; fill: #081522; }
+    .box { fill: #161f2b; stroke: #39536c; stroke-width: 2; }
+    .arrow { fill: #58a6ff; }
+  </style>
+  <text x="55" y="65" class="title">Deploy a texture pack</text>
+  <text x="55" y="105" class="subtitle">Windows developer workflow - illustration, not a screenshot</text>
+
+  <rect x="50" y="135" width="1000" height="180" rx="18" class="box"/>
+  <circle cx="92" cy="180" r="23" fill="#58a6ff"/><text x="85" y="189" class="number">1</text>
+  <text x="132" y="190" class="heading">Make or choose an image</text>
+  <text x="132" y="230" class="body">Save a seamless PNG named for its surface and map:</text>
+  <text x="132" y="268" class="code">my_images\rust_source\ship_hull.albedo.png</text>
+  <text x="132" y="297" class="note">Or generate albedos with the local Windows skin workbench.</text>
+  <path d="M535 320h30v25h25l-40 38-40-38h25z" class="arrow"/>
+
+  <rect x="50" y="390" width="1000" height="190" rx="18" class="box"/>
+  <circle cx="92" cy="435" r="23" fill="#58a6ff"/><text x="85" y="444" class="number">2</text>
+  <text x="132" y="445" class="heading">Build and validate the pack</text>
+  <text x="132" y="486" class="code">tools\make_skin.ps1 my_images\rust_source rust</text>
+  <text x="132" y="521" class="note">Supply -Source, -Generator and -Licence; see the full command below.</text>
+  <text x="132" y="553" class="body">Output: my_images\rust\skin.json and texture PNGs</text>
+  <path d="M535 585h30v25h25l-40 38-40-38h25z" class="arrow"/>
+
+  <rect x="50" y="655" width="1000" height="185" rx="18" class="box"/>
+  <circle cx="92" cy="700" r="23" fill="#58a6ff"/><text x="85" y="709" class="number">3</text>
+  <text x="132" y="710" class="heading">Preview on the game's assets</text>
+  <text x="132" y="751" class="code">tools\skin_preview.ps1 rust -Root my_images</text>
+  <text x="132" y="788" class="body">Use arrows to change view; T compares with default.</text>
+  <text x="132" y="819" class="note">Read the pass/fail panel; check readability by eye.</text>
+  <path d="M535 845h30v25h25l-40 38-40-38h25z" class="arrow"/>
+
+  <rect x="50" y="915" width="1000" height="185" rx="18" class="box"/>
+  <circle cx="92" cy="960" r="23" fill="#58a6ff"/><text x="85" y="969" class="number">4</text>
+  <text x="132" y="970" class="heading">Push to the headset</text>
+  <text x="132" y="1011" class="code">tools\push_skin.ps1 my_images\rust</text>
+  <text x="132" y="1048" class="body">Requires adb and a debuggable build on the Quest.</text>
+  <text x="132" y="1079" class="note">The existing headset copy of the same pack id is replaced.</text>
+  <path d="M535 1105h30v25h25l-40 38-40-38h25z" class="arrow"/>
+
+  <rect x="50" y="1175" width="1000" height="155" rx="18" class="box"/>
+  <circle cx="92" cy="1220" r="23" fill="#58a6ff"/><text x="85" y="1229" class="number">5</text>
+  <text x="132" y="1230" class="heading">Choose the pack in the developer menu</text>
+  <text x="132" y="1271" class="body">Open Skin, select rust, and inspect it on the headset.</text>
+  <text x="132" y="1302" class="note">Refused packs show a reason; the feature is developer-only.</text>
+  <text x="55" y="1365" class="note">Paths are examples. Use the exact commands and prerequisites in the page.</text>
+</svg>
