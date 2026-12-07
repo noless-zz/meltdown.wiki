@@ -4,7 +4,7 @@ A skin pack changes how surfaces in Meltdown look: the mine walls, the cockpit, 
 
 Use this guide to make, check, preview and load a texture pack with the developer tools now in `main`. Skins change presentation only, not simulation or balance.
 
-*Last checked against `main` at `ebdbd53` on 5 December 2026.*
+*Last checked against `main` at `36e2e7f` on 7 December 2026.*
 
 ## What works today
 
@@ -17,15 +17,16 @@ Use this guide to make, check, preview and load a texture pack with the develope
 | 4. Prompts and pack script ([#1727](https://github.com/noless-zz/meltdown/issues/1727), [PR #1809](https://github.com/noless-zz/meltdown/pull/1809)) | Provides a prompt for every supported surface and validates image folders | Merged |
 | 5. PC preview ([#1815](https://github.com/noless-zz/meltdown/issues/1815), [PR #1835](https://github.com/noless-zz/meltdown/pull/1835)) | Shows the pack on game assets under game lighting | Merged |
 | 5b. Preview comparison and checks ([#1816](https://github.com/noless-zz/meltdown/issues/1816), [PR #1840](https://github.com/noless-zz/meltdown/pull/1840)) | Toggles against `default`; reports loader, memory and surface checks | Merged |
-| 6. Windows skin workbench ([#1866](https://github.com/noless-zz/meltdown/issues/1866)) | Runs a local image model from a unified tool | Not built; waiting for the owner's choice of runner and model |
+| 6. Windows skin workbench ([#1866](https://github.com/noless-zz/meltdown/issues/1866), [PR #1931](https://github.com/noless-zz/meltdown/pull/1931)) | Generates albedo images with local ComfyUI and builds a pack | Merged; preview and transfer use separate commands |
+| 7. Ship hull mapping ([#1905](https://github.com/noless-zz/meltdown/issues/1905), [PR #1926](https://github.com/noless-zz/meltdown/pull/1926)) | Maps hull textures in ship space, with a documented orientation | Merged; headset appearance still needs the owner's check |
 
-The skin loader, pack generator, PC preview, headset transfer and developer-menu selection are in current `main`. The Windows workbench that runs a model is not built; generate images in a separate local tool or use images you already have. These are developer features, not a way for pilots to make or share skins. Robots, icons, pickups and hazards are not skin targets; hazards, pickups and robots stay drawn by the game.
+The skin loader, local-model workbench, pack generator, PC preview, headset transfer and developer-menu selection are in current `main`. These are developer features, not a way for pilots to make or share skins. Robots, icons, pickups and hazards are not current skin targets; hazards, pickups and robots stay drawn by the game.
 
 ## Prepare a pack: the short version
 
-1. Choose one of the five supported surfaces and start from its project prompt file. Use a local model on your PC, or another lawful source of images; the game does not call an image service.
-2. Save each map as a square PNG named `<target>.<texture>.png`. Generate at least the size listed below. Keep the prompt, model, seed, source and licence details.
-3. Run `tools\make_skin.ps1` to resize and check the images and write `skin.json`. Inspect its output and fix any reported seams or invalid files.
+1. Use the Windows workbench below to generate albedo images from the five project prompts and build a pack, or make images separately and use the manual pack script.
+2. For manually supplied maps, save each as a square PNG named `<target>.<texture>.png` at least as large as the size listed below. Keep the prompt, model, seed, source and licence details.
+3. If making a pack manually, run `tools\make_skin.ps1` to resize and check the images and write `skin.json`. Inspect its output and fix any reported seams or invalid files.
 4. Open the pack in the PC preview. Check every view, lighting mode and the pass/fail panel; compare it with `default`.
 5. With a debuggable build on a Quest connected through adb, run `tools\push_skin.ps1`, then select the pack in the developer menu's **Skin** entry.
 
@@ -75,6 +76,12 @@ Five surfaces, each with four textures. A slot is named `<surface>.<texture>`.
 A slot left as `""` keeps the default look for that texture. **A pack can fill only some slots**, so a first pack can be one albedo image for the mine wall and nothing else.
 
 For a complete pack covering all currently supported assets, repeat the four suffixes (`albedo`, `normal`, `roughness`, `emission`) for each of the five surface names. For example, `cockpit.albedo` and `base_floor.roughness` are two distinct slots. This is coverage of the available surfaces, not every object in the game.
+
+### How the hull texture is mapped
+
+The ship hull now uses ship-space UVs ([#1905](https://github.com/noless-zz/meltdown/issues/1905)): left to right in the image runs from nose to tail; top to bottom goes from the spine down the right side, under the belly and up the left side. On the wings, top to bottom runs from left wingtip to right. Draw lengthwise panel seams as horizontal lines. A repeat is 1 m in each direction, so the roughly 1.9 m long ship repeats the image about twice along its length. Lines converge near the nose and tail.
+
+The home-base wall and floor mapping fix ([#1954](https://github.com/noless-zz/meltdown/issues/1954)) and mine-wall mapping fix ([#1955](https://github.com/noless-zz/meltdown/issues/1955)) are still open: directional images may be upside down or mirrored on some faces.
 
 ### Rules the loader enforces
 
@@ -128,7 +135,30 @@ The pack script writes the manifest for you. If editing one by hand, replace the
 
 ## Making the images with a local image model
 
-Images are made on your own PC with a local image model, or made elsewhere and brought in as files. The game and the build never call an image service, and no key goes in the repository. The model runner is not bundled with Meltdown; part 6, the unified Windows workbench, is still waiting for a choice of runner and model ([#1866](https://github.com/noless-zz/meltdown/issues/1866)).
+Images are made on your own PC with a local image model, or made elsewhere and brought in as files. The game and the build never call an image service, and no key goes in the repository. The workbench uses a locally installed ComfyUI; neither the runner nor its model is bundled.
+
+### Generate a pack with the Windows workbench
+
+Install Comfy Desktop, place `sd_xl_base_1.0.safetensors` in its `models\checkpoints` folder, and install Python 3. Start Comfy Desktop and wait for its local server at `http://127.0.0.1:8188`. If it uses another address, update `server` in `tools/skin_workbench.json`. Check the tool and model licences before use.
+
+From the repository folder on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack rock1
+```
+
+The workbench runs the prompt files for all five surfaces, generates albedo images in `%USERPROFILE%\skins\rock1_images`, and builds the pack in `%USERPROFILE%\skins\rock1`. Add `-Slot mine_wall_rock` to regenerate one surface, `-Words "rusty red veins"` to add your own prompt words, or `-Seed 1234` to repeat a run. Existing images in the image folder are also included when the pack is built.
+
+The workbench uses ComfyUI's built-in nodes, including two masked repaint jobs to make image edges tile, and then runs the packer's checks. Its settings, model and output directory are in [`tools/skin_workbench.json`](https://github.com/noless-zz/meltdown/blob/main/tools/skin_workbench.json). The manifest records generation details, including each generated slot's seed. It generates **albedo only**; add normal, roughness or emission images by hand if wanted. Hand-added images are labelled as such with their licence not recorded: record their actual source and licence before contributing a pack.
+
+Preview and transfer are separate steps:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\skin_preview.ps1 rock1 -Root $HOME\skins
+powershell -ExecutionPolicy Bypass -File tools\push_skin.ps1 $HOME\skins\rock1
+```
+
+The preview needs Godot 4; transfer needs adb and a debuggable Quest build. If the workbench cannot reach ComfyUI, cannot find the configured model, or a job fails, it reports the problem and keeps the images already made. See [`docs/skins.md`](https://github.com/noless-zz/meltdown/blob/main/docs/skins.md) for settings and troubleshooting.
 
 The repository has a target-specific prompt file for each supported surface. Each file includes the recommended size, tiling and readability notes, a prompt and a negative prompt:
 
@@ -142,15 +172,15 @@ The repository has a target-specific prompt file for each supported surface. Eac
 
 Use those files as the source of truth for current generation instructions. The examples below are starter prompts, not substitutes for the slot-specific readability and sizing notes.
 
-### A practical local workflow
+### A manual local workflow
 
-1. Choose a locally installed image tool and a model whose licence permits your intended use. The project has not chosen a workbench runner; ComfyUI is an example, not a required or bundled tool. Check the model, tool and any workflow or node licences.
+1. Choose a locally installed image tool and a model whose licence permits your intended use. ComfyUI is the workbench's configured runner; other tools and externally made images can also be used manually. Check the model, tool and any workflow or node licences.
 2. Use the output size stated in that surface's prompt file and enable seamless tiling on both axes using the option or workflow supported by your tool. If it has no tiling option, use a seamless-texture workflow and inspect the result manually. Enter the project prompt and, if supported, its negative prompt.
 3. Generate several seeds, compare them, and save the best candidate as a PNG. Repeat for the other supported surfaces. Keep the prompt, model/version, tool, seed, source and applicable licence with your working notes.
 4. Use a texture tool to derive optional normal and roughness maps from each chosen albedo; export emission separately only where wanted. Check every map repeats cleanly. Do not rely on an image model to produce technically correct normal maps.
 5. Name the files `<target>.<texture>.png`, then use the pack script below. It resizes images to the slot sizes, checks seams and total memory, and writes the manifest. Correct any reported problem and run it again.
 
-The screenshots on this page show the existing fixture and game surfaces; they are not screenshots of a generated pack. The preview itself now runs on PC as described below. The automated acceptance run also saves preview screenshots; a screenshot of a custom model-generated workbench is not available because that workbench has not been built.
+The screenshots on this page show the existing fixture and game surfaces; they are not screenshots of a generated pack. The preview runs on PC as described below, and its automated acceptance step also saves screenshots.
 
 ### What makes a texture work in the headset
 
@@ -272,11 +302,11 @@ The script copies the pack to `user://meltdown_skins/rust` in the app's storage.
 
 Open the developer menu and choose the **Skin** entry. The list includes packs from the build and storage; choose a valid pack to apply it immediately. Invalid packs show their refusal reason and cannot be selected. The selected pack is saved on that developer device; it is not simulation or profile data.
 
-**Build availability:** as checked on 5 December 2026, the `main-latest` tag points to `8541495`, which includes the merged skin preview and pack tools; its release assets were updated on 5 December. The release's original publication date alone does not identify the build version. Use a debuggable build containing these features for headset transfer, and check the tag and assets if the release has since changed.
+**Build availability:** as checked on 7 December 2026, the `main-latest` tag points to `36e2e7f`, including the merged workbench and hull mapping; its release assets were updated on 7 December. The release's original publication date alone does not identify the build version. Use a debuggable build containing these features for headset transfer, and check the tag and assets if the release has since changed.
 
 ## Still planned
 
-The unified Windows workbench that runs a local image model, generates candidates from prompts, previews them, packs them and sends them is not implemented. Issue [#1866](https://github.com/noless-zz/meltdown/issues/1866) is labelled `needs-human` until the owner chooses the local runner and first model. Skins also remain developer-only; pilot creation, sharing, and online generation are not part of this feature.
+The current workbench generates and packs albedo images; preview and headset transfer remain separate commands. Home-base and mine-wall orientation fixes are open ([#1954](https://github.com/noless-zz/meltdown/issues/1954), [#1955](https://github.com/noless-zz/meltdown/issues/1955)). The broader proposal to make more assets skinnable is tracked in [#1945](https://github.com/noless-zz/meltdown/issues/1945); its requirement change is still open ([#1960](https://github.com/noless-zz/meltdown/issues/1960)), so it does not add new slots today. Skins remain developer-only; pilot creation, sharing, and online generation are not part of this feature.
 
 ## Where Git LFS comes in
 
