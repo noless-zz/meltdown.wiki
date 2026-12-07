@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1320" viewBox="0 0 1200 1320" role="img" aria-labelledby="title description">
+  <title id="title">Five surface options in three example colour palettes</title>
+  <desc id="description">Concept illustrations of mine wall, cockpit, ship hull, base walls and base floor with cool slate, weathered copper and neutral stone palettes.</desc>
+  <rect width="1200" height="1320" fill="#0d1117"/>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #e6edf3; }
+    .title { font-size: 34px; font-weight: bold; }
+    .subtitle { font-size: 20px; fill: #b6c4d2; }
+    .label { font-size: 21px; font-weight: bold; }
+    .name { font-size: 19px; fill: #d3dee9; }
+    .small { font-size: 17px; fill: #b6c4d2; }
+    .line { fill: none; stroke: #10191e; stroke-width: 4; opacity: .48; }
+    .highlight { fill: none; stroke: #e8eee8; stroke-width: 3; opacity: .25; }
+    .frame { fill: none; stroke: #718494; stroke-width: 2; }
+  </style>
+  <defs>
+    <symbol id="rock" viewBox="0 0 265 152">
+      <path class="line" d="M0 40 L42 30 88 39 135 22 180 33 220 23 265 31 M0 91 L48 78 96 87 142 71 185 82 227 70 265 76 M0 130 L45 120 90 130 145 113 190 120 235 109 265 116"/>
+      <path class="highlight" d="M10 48 L48 39 89 47 137 30 176 41 M50 97 L98 96 143 80 188 90"/>
+    </symbol>
+    <symbol id="cockpit" viewBox="0 0 265 152">
+      <rect x="14" y="13" width="237" height="126" rx="14" class="line"/>
+      <path class="highlight" d="M26 30 H238 M26 119 H238 M132 31 V119"/>
+      <path class="line" d="M54 43 H109 V106 H54 Z M156 43 H211 V106 H156 Z"/>
+      <g fill="#e8eee8" opacity=".32"><circle cx="27" cy="27" r="4"/><circle cx="238" cy="27" r="4"/><circle cx="27" cy="126" r="4"/><circle cx="238" cy="126" r="4"/></g>
+    </symbol>
+    <symbol id="hull" viewBox="0 0 265 152">
+      <path class="line" d="M0 36 H265 M0 76 H265 M0 116 H265 M67 0 V36 M194 36 V76 M90 76 V116 M210 116 V152"/>
+      <path class="highlight" d="M0 40 H265 M0 80 H265 M0 120 H265"/>
+      <g fill="#10191e" opacity=".38"><circle cx="25" cy="31" r="3"/><circle cx="111" cy="31" r="3"/><circle cx="220" cy="71" r="3"/><circle cx="45" cy="111" r="3"/></g>
+    </symbol>
+    <symbol id="walls" viewBox="0 0 265 152">
+      <path class="line" d="M28 0 V152 M82 0 V152 M136 0 V152 M190 0 V152 M244 0 V152"/>
+      <path class="highlight" d="M35 0 V152 M89 0 V152 M143 0 V152 M197 0 V152 M251 0 V152"/>
+      <path class="line" d="M0 120 H265"/>
+    </symbol>
+    <symbol id="floor" viewBox="0 0 265 152">
+      <path class="line" d="M0 76 H265 M88 0 V152 M176 0 V152"/>
+      <path class="highlight" d="M0 81 H265 M93 0 V152 M181 0 V152"/>
+      <path d="M22 30 l24 -6 M113 111 l24 -5 M207 40 l20 -4" stroke="#10191e" stroke-width="4" opacity=".25"/>
+    </symbol>
+  </defs>
+  <text x="35" y="52" class="title">Surface and colour examples</text>
+  <text x="35" y="88" class="subtitle">Concept illustrations only - not generated textures, screenshots, or installable packs</text>
+  <text x="275" y="135" class="label">Cool slate</text>
+  <text x="595" y="135" class="label">Weathered copper</text>
+  <text x="915" y="135" class="label">Neutral stone</text>
+
+  <text x="35" y="206" class="name">mine_wall_rock</text><text x="35" y="233" class="small">2 m repeat</text>
+  <g transform="translate(255 160)"><rect width="265" height="152" fill="#304d59"/><use href="#rock" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(575 160)"><rect width="265" height="152" fill="#705043"/><use href="#rock" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(895 160)"><rect width="265" height="152" fill="#77786d"/><use href="#rock" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+
+  <text x="35" y="416" class="name">cockpit</text><text x="35" y="443" class="small">0.5 m repeat</text>
+  <g transform="translate(255 370)"><rect width="265" height="152" fill="#273c46"/><use href="#cockpit" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(575 370)"><rect width="265" height="152" fill="#544038"/><use href="#cockpit" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(895 370)"><rect width="265" height="152" fill="#5b605e"/><use href="#cockpit" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+
+  <text x="35" y="626" class="name">ship_hull</text><text x="35" y="653" class="small">1 m repeat</text>
+  <g transform="translate(255 580)"><rect width="265" height="152" fill="#738f99"/><use href="#hull" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(575 580)"><rect width="265" height="152" fill="#a87e67"/><use href="#hull" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(895 580)"><rect width="265" height="152" fill="#b3b2a1"/><use href="#hull" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+
+  <text x="35" y="836" class="name">base_walls</text><text x="35" y="863" class="small">2 m repeat</text>
+  <g transform="translate(255 790)"><rect width="265" height="152" fill="#576e73"/><use href="#walls" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(575 790)"><rect width="265" height="152" fill="#866958"/><use href="#walls" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(895 790)"><rect width="265" height="152" fill="#96988a"/><use href="#walls" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+
+  <text x="35" y="1046" class="name">base_floor</text><text x="35" y="1073" class="small">2 m repeat</text>
+  <g transform="translate(255 1000)"><rect width="265" height="152" fill="#3c545c"/><use href="#floor" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(575 1000)"><rect width="265" height="152" fill="#6b5549"/><use href="#floor" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <g transform="translate(895 1000)"><rect width="265" height="152" fill="#82857c"/><use href="#floor" width="265" height="152"/><rect width="265" height="152" class="frame"/></g>
+  <text x="35" y="1210" class="subtitle">The same simple pattern is recoloured in each row to make the palettes easy to compare.</text>
+  <text x="35" y="1245" class="subtitle">Generated images, game lighting and headset appearance will differ. Check the preview and headset.</text>
+  <text x="35" y="1280" class="small">See the matching example -Words phrases in the table below.</text>
+</svg>

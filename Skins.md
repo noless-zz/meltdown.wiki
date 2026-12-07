@@ -194,6 +194,56 @@ The repository has a target-specific prompt file for each supported surface. Eac
 
 Use those files as the source of truth for current generation instructions. The examples below are starter prompts, not substitutes for the slot-specific readability and sizing notes.
 
+### Surface options and colour variations
+
+![Illustrated examples of five surface patterns in cool slate, weathered copper and neutral stone palettes](https://raw.githubusercontent.com/wiki/noless-zz/meltdown/images/skin-surface-colour-examples.svg)
+
+*These are concept illustrations, not game screenshots, model outputs or installable textures. Each row repeats one simple pattern with three colour treatments so the differences are easy to see. Generated images and their appearance under game lighting will differ.*
+
+The workbench's `-Slot` selects one of the five surfaces. `-Words` appends a phrase to that surface's project prompt; it is guidance to the model, not an exact colour setting. These phrases are starting points for the illustrated palettes:
+
+| `-Slot` | Cool slate | Weathered copper | Neutral stone |
+| --- | --- | --- | --- |
+| `mine_wall_rock` | `dark slate blue rock, muted grey veins` | `dark brown rock, sparse dull copper veins` | `dark neutral grey rock, muted stone strata` |
+| `cockpit` | `dark blue grey brushed metal` | `dark brown brushed metal, dull copper accents` | `dark neutral grey brushed metal` |
+| `ship_hull` | `muted blue grey painted hull` | `weathered copper brown painted hull` | `warm neutral grey painted hull` |
+| `base_walls` | `muted slate blue grey cladding` | `weathered muted copper brown cladding` | `warm neutral grey cladding` |
+| `base_floor` | `dark slate grey concrete` | `dark warm brown concrete` | `neutral grey concrete` |
+
+For example, from the repository folder in PowerShell, generate each cool-slate albedo into the same pack:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack slate1 -Slot mine_wall_rock -Words "dark slate blue rock, muted grey veins" -Seed 1234
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack slate1 -Slot cockpit -Words "dark blue grey brushed metal" -Seed 1234
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack slate1 -Slot ship_hull -Words "muted blue grey painted hull" -Seed 1234
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack slate1 -Slot base_walls -Words "muted slate blue grey cladding" -Seed 1234
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack slate1 -Slot base_floor -Words "dark slate grey concrete" -Seed 1234
+```
+
+Each run rebuilds the pack using images already in `slate1_images`, so the five runs accumulate its surfaces. To compare colours without replacing those images, use a different pack id and the matching phrase for each surface. For example, these make two **partial** packs with different mine-wall albedos; repeat for the other surfaces if desired:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack copper1 -Slot mine_wall_rock -Words "dark brown rock, sparse dull copper veins" -Seed 1234
+powershell -ExecutionPolicy Bypass -File tools\skin_workbench.ps1 -Pack stone1 -Slot mine_wall_rock -Words "dark neutral grey rock, muted stone strata" -Seed 1234
+```
+
+With the same configuration, a seed helps reproduce a run, but changing the words can also change the pattern, not just its colour; model or environment changes can affect results too. Preview each pack using the earlier command with `slate1`, `copper1` or `stone1` in place of `rock1`, then check it on the headset before deciding. Keep mine-wall contrast low enough for hazards, pickups and robots to remain visible.
+
+### Workbench command-line options
+
+These are options for `tools\skin_workbench.ps1`; add them to the workbench command above. Paths marked `path\to\...` are examples and must be replaced with real files or folders.
+
+| Option | Example | Effect |
+| --- | --- | --- |
+| `-Pack` | `-Pack slate1` | Required pack id and folder name; use letters, digits, `_` or `-`. |
+| `-Slot` | `-Slot cockpit` | Generate one named surface; omit it to generate all five. |
+| `-Words` | `-Words "dark blue grey brushed metal"` | Append words to each selected surface's prompt. |
+| `-Seed` | `-Seed 1234` | Set the first seed; omitted means a random seed per surface. For multiple surfaces the tool advances the seed by 10 per surface. |
+| `-Settings` | `-Settings path\to\settings.json` | Use an existing alternate settings JSON instead of the default. |
+| `-OutDir` | `-OutDir C:\skin-work` | Set the parent folder for both the images folder and the packed folder. |
+| `-Slots` | `-Slots path\to\slots.json` | Use an existing alternate slot-list JSON instead of the game's list; mainly useful for tests. |
+| `-Prompts` | `-Prompts path\to\prompts` | Read prompt files from an existing alternate folder instead of the game's folder; mainly useful for tests. |
+
 ### A manual local workflow
 
 1. Choose a locally installed image tool and a model whose licence permits your intended use. ComfyUI is the workbench's configured runner; other tools and externally made images can also be used manually. Check the model, tool and any workflow or node licences.
